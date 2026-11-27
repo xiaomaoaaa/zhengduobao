@@ -1,0 +1,47 @@
+<!--result.wxml-->
+<navigation-bar title="评估报告" back="{{true}}" color="black" background="#FFFFFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page">
+    <view wx:if="{{result}}" class="card">
+      <view class="result-header">
+        <text class="badge">评估报告已生成</text>
+        <text class="result-title">{{result.cert.name}} · 职业价值参考</text>
+        <text class="result-desc">基于你填写的背景信息，得出以下参考区间</text>
+      </view>
+
+      <view class="value-display">
+        <text class="value-label">年度职业价值参考区间</text>
+        <view class="value-range">
+          <text>¥{{result.lowerText}} - ¥{{result.upperText}}</text>
+          <text class="value-unit">{{result.cert.unit}}</text>
+        </view>
+        <text class="value-note">模型中位数参考：¥{{result.estimatedText}} / 年（基准 ¥{{result.baseValueText}}）</text>
+      </view>
+
+      <view class="factor-list">
+        <text class="factor-heading">评估因子明细</text>
+        <view class="factor-row" wx:for="{{result.factors}}" wx:key="index">
+          <view class="factor-name">
+            <text class="factor-icon">{{item.icon}}</text>
+            <text class="factor-name-text">{{item.name}}</text>
+          </view>
+          <text class="factor-impact {{item.type}}">{{item.impact}}</text>
+        </view>
+      </view>
+
+      <view class="disclaimer">
+        <text>免责声明：本报告由示例模型计算得出，数据为演示用途，不代表任何真实市场报价或交易依据。证书挂靠、租借、虚假注册等行为违反相关法律法规，本平台明确反对，评估结果仅供个人职业发展规划参考。</text>
+      </view>
+
+      <view class="action-bar">
+        <view class="btn-outline" bindtap="reEvaluate">重新评估</view>
+        <view class="btn-primary" bindtap="goHome">返回首页</view>
+      </view>
+    </view>
+
+    <view wx:else class="card empty-card">
+      <text class="empty-text">暂无评估报告，请先完成评估。</text>
+      <view class="btn-primary" bindtap="goHome">去评估</view>
+    </view>
+  </view>
+</scroll-view>

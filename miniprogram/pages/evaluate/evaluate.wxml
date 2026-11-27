@@ -1,0 +1,75 @@
+<!--evaluate.wxml-->
+<navigation-bar title="证书价值评估" back="{{true}}" color="black" background="#FFFFFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page">
+    <view class="card">
+      <text class="title">证书价值评估</text>
+      <text class="desc">填写以下信息，即刻获取基于多维模型的职业价值参考区间。</text>
+
+      <text class="section-title">一、选择证书类型</text>
+      <view
+        class="cert-option {{certId === item.id ? 'selected' : ''}}"
+        wx:for="{{certificates}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onCertTap"
+      >
+        <text class="cert-name">{{item.name}}</text>
+        <text class="cert-desc">{{item.desc}}</text>
+      </view>
+
+      <text class="section-title">二、完善从业背景</text>
+
+      <view class="form-group">
+        <text class="label">注册地</text>
+        <view class="search-select">
+          <input
+            class="search-input {{regionError ? 'has-error' : ''}}"
+            value="{{regionQuery}}"
+            placeholder="输入省份名称搜索，如：北京"
+            bindinput="onRegionInput"
+            bindfocus="onRegionFocus"
+          />
+          <view wx:if="{{regionQuery}}" class="clear-btn" catchtap="onRegionClear">×</view>
+          <view wx:if="{{regionOpen}}" class="options">
+            <view
+              class="option {{region === item.value ? 'selected' : ''}}"
+              wx:for="{{filteredRegions}}"
+              wx:key="value"
+              data-value="{{item.value}}"
+              bindtap="onRegionSelect"
+            >{{item.label}}</view>
+            <view wx:if="{{filteredRegions.length === 0}}" class="no-result">未找到匹配的省份</view>
+          </view>
+        </view>
+        <text wx:if="{{regionError}}" class="field-error">请选择注册地</text>
+      </view>
+
+      <view class="form-group">
+        <text class="label">是否退休</text>
+        <picker mode="selector" range="{{retirementOptions}}" range-key="label" bindchange="onRetirementChange">
+          <view class="picker">
+            <text>{{retirement === 'yes' ? '是' : '否'}}</text>
+            <text class="arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="label">是否兼职</text>
+        <picker mode="selector" range="{{partTimeOptions}}" range-key="label" bindchange="onPartTimeChange">
+          <view class="picker">
+            <text>{{partTime === 'yes' ? '是' : '否'}}</text>
+            <text class="arrow">▾</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="compliance">
+        <text>⚠️ 评估结果仅为职业价值参考，请通过合法执业方式实现证书价值。</text>
+      </view>
+
+      <view class="primary-btn" bindtap="submit">生成评估报告 →</view>
+    </view>
+  </view>
+</scroll-view>

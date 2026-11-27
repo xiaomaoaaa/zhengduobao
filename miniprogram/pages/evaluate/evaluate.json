@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "证书价值评估",
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar"
+  }
+}

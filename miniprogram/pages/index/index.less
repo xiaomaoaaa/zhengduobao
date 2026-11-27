@@ -1,0 +1,138 @@
+/**index.less**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding-bottom: 200rpx;
+}
+
+.hero {
+  padding: 72rpx 40rpx 64rpx;
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #ffffff;
+
+  .eyebrow {
+    font-size: 22rpx;
+    letter-spacing: 4rpx;
+    opacity: 0.85;
+  }
+
+  .title {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 48rpx;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    margin-top: 40rpx;
+    padding: 20rpx 48rpx;
+    border-radius: 999rpx;
+    background: #ffffff;
+    color: #0f766e;
+    font-size: 28rpx;
+    font-weight: 600;
+  }
+}
+
+.content {
+  padding: 40rpx 32rpx;
+
+  .section-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 600;
+  }
+
+  .cert-card {
+    margin-top: 24rpx;
+    padding: 28rpx 32rpx;
+    border: 2rpx solid #e5e8eb;
+    border-radius: 20rpx;
+    background: #ffffff;
+
+    .cert-name {
+      display: block;
+      font-size: 30rpx;
+      font-weight: 600;
+    }
+
+    .cert-desc {
+      display: block;
+      margin-top: 10rpx;
+      color: #646a73;
+      font-size: 24rpx;
+      line-height: 1.6;
+    }
+  }
+
+  .compliance {
+    margin-top: 32rpx;
+    padding: 24rpx;
+    border-radius: 16rpx;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 22rpx;
+    line-height: 1.7;
+  }
+}
+
+// 吸底客服按钮
+.service-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 32rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  box-shadow: 0 -4rpx 24rpx rgba(15, 23, 42, 0.08);
+  z-index: 10;
+
+  .service-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    height: 88rpx;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 999rpx;
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: normal;
+
+    // 去掉微信 button 默认的边框与点击态
+    &::after {
+      border: none;
+    }
+
+    .service-icon {
+      margin-right: 12rpx;
+      font-size: 32rpx;
+    }
+  }
+}

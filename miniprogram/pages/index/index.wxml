@@ -1,0 +1,32 @@
+<!--index.wxml-->
+<navigation-bar title="证书价值评估" back="{{false}}" color="black" background="#FFFFFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page">
+    <view class="hero">
+      <text class="eyebrow">证书价值评估</text>
+      <text class="title">专业资质，价值可量化</text>
+      <text class="subtitle">选择证书类型，填写从业背景，即刻获取职业价值参考区间。</text>
+      <view class="hero-btn" bindtap="goEvaluate">开始评估 →</view>
+    </view>
+
+    <view class="content">
+      <text class="section-title">已支持评估的医药类证书</text>
+      <view class="cert-card" wx:for="{{certificates}}" wx:key="id">
+        <text class="cert-name">{{item.name}}</text>
+        <text class="cert-desc">{{item.desc}}</text>
+      </view>
+
+      <view class="compliance">
+        <text>合规声明：本平台评估结果仅为职业发展参考，不构成任何交易定价依据。证书挂靠、租借等行为违反相关法规，本平台明确反对并不提供任何撮合服务。</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 吸底客服按钮：原生客服会话，点击直接进入聊天 -->
+<view class="service-bar">
+  <button open-type="contact" class="service-btn">
+    <text class="service-icon">💬</text>
+    <text>咨询客服</text>
+  </button>
+</view>
