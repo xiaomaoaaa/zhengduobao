@@ -103,5 +103,21 @@ Component({
       wx.setStorageSync('cert_result', JSON.stringify(result));
       wx.navigateTo({ url: '/pages/result/result' });
     },
+
+    // 转发给好友 / 群聊
+    onShareAppMessage() {
+      return {
+        title: '执业药师证书价值评估 · 输入证书与注册地即可估算',
+        path: '/pages/evaluate/evaluate',
+      };
+    },
+
+    // 分享到朋友圈
+    onShareTimeline() {
+      return {
+        title: '执业药师证书价值评估 · 输入证书与注册地即可估算',
+        query: '',
+      };
+    },
   },
 });
