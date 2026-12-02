@@ -1,0 +1,9 @@
+{
+  "name": "queryReports",
+  "version": "1.0.0",
+  "description": "分页查询评估报告列表（支持筛选、手机号脱敏）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "saveEvaluation",
+  "version": "1.0.0",
+  "description": "保存证书评估表单数据到云数据库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

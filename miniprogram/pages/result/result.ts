@@ -21,7 +21,7 @@ const toResultView = (r: EvaluateResult): ResultView => Object.assign({}, r, {
 const buildShareQuery = (r: EvaluateResult): string => {
   const retirement = r.retirementLabel === '是' ? 'yes' : 'no';
   const partTime = r.partTimeLabel === '是' ? 'yes' : 'no';
-  return `cert=${r.cert.id}&region=${encodeURIComponent(r.region.value)}&retirement=${retirement}&partTime=${partTime}`;
+  return `cert=${r.cert.id}&region=${encodeURIComponent(r.region.value)}&retirement=${retirement}&partTime=${partTime}&social=${r.socialInsurance || ''}`;
 };
 
 Component({
@@ -38,6 +38,7 @@ Component({
           region: decodeURIComponent(options.region),
           retirement: options.retirement === 'yes' ? 'yes' : 'no',
           partTime: options.partTime === 'no' ? 'no' : 'yes',
+          socialInsurance: options.social || '',
         });
         if (restored) {
           this.setData({ result: toResultView(restored) });

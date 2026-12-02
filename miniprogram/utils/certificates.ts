@@ -26,6 +26,12 @@ export interface Option {
   multiplier: number;
 }
 
+export interface SocialInsuranceOption {
+  value: string;
+  label: string;
+  deduction: number;
+}
+
 export interface Factor {
   icon: string;
   name: string;
@@ -38,6 +44,7 @@ export interface EvaluateParams {
   region: string;
   retirement: string;
   partTime: string;
+  socialInsurance?: string;
 }
 
 export interface EvaluateResult {
@@ -45,6 +52,9 @@ export interface EvaluateResult {
   region: Region;
   retirementLabel: string;
   partTimeLabel: string;
+  socialInsurance: string;
+  socialInsuranceLabel: string;
+  socialDeduction: number;
   factors: Factor[];
   lower: number;
   upper: number;
@@ -123,6 +133,13 @@ export const retirementOptions: Option[] = [
 export const partTimeOptions: Option[] = [
   { value: 'yes', label: '是', multiplier: 1.0 },
   { value: 'no', label: '否', multiplier: 1.15 },
+];
+
+// 社保类型：仅在「是否退休 = 否」时显示并必填，按固定金额扣减
+export const socialInsuranceOptions: SocialInsuranceOption[] = [
+  { value: 'government', label: '编制社保', deduction: 10000 },
+  { value: 'private', label: '私企社保', deduction: 6000 },
+  { value: 'flexible', label: '灵活就业社保或无社保', deduction: 0 },
 ];
 
 export const PART_TIME_BASE = 10000;
@@ -208,11 +225,36 @@ export function evaluateCertificate(params: EvaluateParams): EvaluateResult | nu
     ];
   }
 
+  // 社保扣减：仅在未退休时生效（退休时表单不显示社保类型）
+  let socialInsuranceLabel = '';
+  let socialDeduction = 0;
+  let socialValue = '';
+  if (!isRetired) {
+    const social = socialInsuranceOptions.find(s => s.value === params.socialInsurance);
+    if (social) {
+      socialInsuranceLabel = social.label;
+      socialDeduction = social.deduction;
+      socialValue = social.value;
+    }
+  }
+  if (socialDeduction > 0) {
+    estimated = Math.max(0, toThousands(estimated - socialDeduction));
+    factors.push({
+      icon: '🧾',
+      name: `社保类型 · ${socialInsuranceLabel}`,
+      impact: `-¥${formatMoney(socialDeduction)}/年`,
+      type: 'neutral',
+    });
+  }
+
   return {
     cert,
     region,
     retirementLabel: retirement.label,
     partTimeLabel: partTime.label,
+    socialInsurance: socialValue,
+    socialInsuranceLabel,
+    socialDeduction,
     factors,
     lower: toThousands(estimated * 0.85),
     upper: toThousands(estimated * 1.15),

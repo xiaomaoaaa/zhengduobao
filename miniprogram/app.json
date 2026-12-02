@@ -2,7 +2,10 @@
   "pages": [
     "pages/index/index",
     "pages/evaluate/evaluate",
-    "pages/result/result"
+    "pages/result/result",
+    "pages/reports/reports",
+    "pages/agreement/agreement",
+    "pages/privacyPolicy/privacyPolicy"
   ],
   "window": {
     "navigationBarTextStyle": "black",

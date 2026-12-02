@@ -21,6 +21,19 @@
       <text class="section-title">二、完善从业背景</text>
 
       <view class="form-group">
+        <text class="label">手机号 <text class="required">*</text></text>
+        <input
+          class="text-input {{phoneError ? 'has-error' : ''}}"
+          value="{{phone}}"
+          type="number"
+          maxlength="11"
+          placeholder="请输入手机号，用于接收评估结果"
+          bindinput="onPhoneInput"
+        />
+        <text wx:if="{{phoneError}}" class="field-error">请输入正确的手机号</text>
+      </view>
+
+      <view class="form-group">
         <text class="label">注册地</text>
         <view class="search-select">
           <input
@@ -55,6 +68,17 @@
         </picker>
       </view>
 
+      <view wx:if="{{retirement !== 'yes'}}" class="form-group">
+        <text class="label">社保类型 <text class="required">*</text></text>
+        <picker mode="selector" range="{{socialInsuranceOptions}}" range-key="label" bindchange="onSocialInsuranceChange">
+          <view class="picker {{socialError ? 'has-error' : ''}}">
+            <text>{{socialInsurance ? socialInsuranceOptions[socialInsuranceIndex].label : '请选择社保类型'}}</text>
+            <text class="arrow">▾</text>
+          </view>
+        </picker>
+        <text wx:if="{{socialError}}" class="field-error">请选择社保类型</text>
+      </view>
+
       <view class="form-group">
         <text class="label">是否兼职</text>
         <picker mode="selector" range="{{partTimeOptions}}" range-key="label" bindchange="onPartTimeChange">
@@ -63,6 +87,17 @@
             <text class="arrow">▾</text>
           </view>
         </picker>
+      </view>
+
+      <view class="agreement-row">
+        <switch checked="{{agreed}}" bindchange="onAgreeChange" color="#0d9488" class="agree-switch" />
+        <view class="agreement-text">
+          <text>已阅读并同意</text>
+          <text class="link" bindtap="goAgreement">《用户服务协议》</text>
+          <text>和</text>
+          <text class="link" bindtap="goPrivacy">《隐私政策》</text>
+          <text>，并授权收集和使用本人手机号等信息</text>
+        </view>
       </view>
 
       <view class="compliance">

@@ -1,0 +1,213 @@
+/**pages/reports/reports.less**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 24rpx 32rpx 60rpx;
+}
+
+// 筛选区
+.filters {
+  display: flex;
+  gap: 16rpx;
+
+  .filter-item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    height: 72rpx;
+    padding: 0 20rpx;
+    border: 2rpx solid #e5e8eb;
+    border-radius: 12rpx;
+    background: #ffffff;
+    font-size: 24rpx;
+    color: #1f2937;
+
+    text {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      margin-left: 8rpx;
+      color: #8a9099;
+      font-size: 22rpx;
+    }
+  }
+}
+
+.total-hint {
+  margin: 24rpx 0 8rpx;
+  color: #8a9099;
+  font-size: 24rpx;
+}
+
+// 报告卡片
+.report-card {
+  margin-top: 20rpx;
+  padding: 28rpx 32rpx;
+  border: 2rpx solid #e5e8eb;
+  border-radius: 20rpx;
+  background: #ffffff;
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .cert-name {
+      flex: 1;
+      overflow: hidden;
+      font-size: 30rpx;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .phone {
+      flex-shrink: 0;
+      margin-left: 16rpx;
+      color: #0d9488;
+      font-size: 26rpx;
+    }
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    margin-top: 16rpx;
+    font-size: 26rpx;
+
+    .meta-label {
+      color: #8a9099;
+    }
+
+    .meta-value {
+      margin-left: 24rpx;
+      color: #1f2937;
+    }
+  }
+
+  .card-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20rpx;
+
+    .contact-btn {
+      margin: 0;
+      padding: 12rpx 32rpx;
+      border: 2rpx solid #0d9488;
+      border-radius: 999rpx;
+      background: #ffffff;
+      color: #0d9488;
+      font-size: 26rpx;
+      line-height: 1.5;
+
+      &::after {
+        border: none;
+      }
+    }
+  }
+}
+
+// 空状态
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 120rpx;
+  color: #8a9099;
+  font-size: 28rpx;
+
+  .empty-btn {
+    margin-top: 32rpx;
+    padding: 16rpx 48rpx;
+    border-radius: 999rpx;
+    background: #0d9488;
+    color: #ffffff;
+    font-size: 28rpx;
+  }
+}
+
+.load-more,
+.no-more {
+  margin-top: 32rpx;
+  color: #8a9099;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.load-more {
+  padding: 16rpx;
+  border: 2rpx solid #e5e8eb;
+  border-radius: 12rpx;
+}
+
+// 联系客服弹窗
+.modal-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+
+  .modal {
+    width: 600rpx;
+    padding: 40rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    text-align: center;
+
+    .modal-title {
+      font-size: 34rpx;
+      font-weight: 600;
+    }
+
+    .modal-notice {
+      margin-top: 16rpx;
+      color: #b45309;
+      font-size: 26rpx;
+      line-height: 1.6;
+    }
+
+    .qr-image {
+      width: 100%;
+      margin-top: 24rpx;
+      border-radius: 12rpx;
+    }
+
+    .modal-tip {
+      margin-top: 16rpx;
+      color: #8a9099;
+      font-size: 24rpx;
+    }
+
+    .modal-close {
+      margin-top: 32rpx;
+      padding: 18rpx;
+      border-radius: 12rpx;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 28rpx;
+    }
+  }
+}

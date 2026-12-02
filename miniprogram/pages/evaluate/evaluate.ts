@@ -4,11 +4,16 @@ import {
   regions,
   retirementOptions,
   partTimeOptions,
+  socialInsuranceOptions,
   evaluateCertificate,
   EvaluateResult,
   Region,
   Option,
+  SocialInsuranceOption,
 } from '../../utils/certificates';
+import { saveEvaluation } from '../../utils/cloudEvaluate';
+
+const PHONE_STORAGE_KEY = 'user_phone';
 
 interface CertView {
   id: string;
@@ -22,6 +27,7 @@ Component({
     filteredRegions: regions as Region[],
     retirementOptions: retirementOptions as Option[],
     partTimeOptions: partTimeOptions as Option[],
+    socialInsuranceOptions: socialInsuranceOptions as SocialInsuranceOption[],
     certId: '',
     region: '',
     regionQuery: '',
@@ -29,8 +35,38 @@ Component({
     regionError: false,
     retirement: 'no',
     partTime: 'yes',
+    socialInsurance: '',
+    socialInsuranceIndex: -1,
+    phone: '',
+    phoneError: false,
+    socialError: false,
+    agreed: false,
   },
   methods: {
+    onLoad() {
+      // 读取缓存手机号，允许修改
+      const cached = wx.getStorageSync(PHONE_STORAGE_KEY);
+      if (cached) {
+        this.setData({ phone: String(cached) });
+      }
+    },
+
+    onPhoneInput(e: WechatMiniprogram.Input) {
+      this.setData({ phone: e.detail.value, phoneError: false });
+    },
+
+    onAgreeChange(e: WechatMiniprogram.SwitchChange) {
+      this.setData({ agreed: e.detail.value });
+    },
+
+    goAgreement() {
+      wx.navigateTo({ url: '/pages/agreement/agreement' });
+    },
+
+    goPrivacy() {
+      wx.navigateTo({ url: '/pages/privacyPolicy/privacyPolicy' });
+    },
+
     onCertTap(e: WechatMiniprogram.TouchEvent) {
       const id = e.currentTarget.dataset.id as string;
       this.setData({ certId: id });
@@ -77,7 +113,14 @@ Component({
 
     onRetirementChange(e: WechatMiniprogram.PickerChange) {
       const index = Number(e.detail.value);
-      this.setData({ retirement: retirementOptions[index].value });
+      const retirement = retirementOptions[index].value;
+      // 切换到退休时清空社保选择（退休时不显示社保字段）
+      this.setData({
+        retirement,
+        socialInsurance: retirement === 'yes' ? '' : this.data.socialInsurance,
+        socialInsuranceIndex: retirement === 'yes' ? -1 : this.data.socialInsuranceIndex,
+        socialError: false,
+      });
     },
 
     onPartTimeChange(e: WechatMiniprogram.PickerChange) {
@@ -85,8 +128,17 @@ Component({
       this.setData({ partTime: partTimeOptions[index].value });
     },
 
-    submit() {
-      const { certId, region, retirement, partTime } = this.data;
+    onSocialInsuranceChange(e: WechatMiniprogram.PickerChange) {
+      const index = Number(e.detail.value);
+      this.setData({
+        socialInsurance: socialInsuranceOptions[index].value,
+        socialInsuranceIndex: index,
+        socialError: false,
+      });
+    },
+
+    async submit() {
+      const { certId, region, regionQuery, retirement, partTime, socialInsurance, phone } = this.data;
       if (!certId) {
         wx.showToast({ title: '请选择证书类型', icon: 'none' });
         return;
@@ -96,11 +148,52 @@ Component({
         wx.showToast({ title: '请选择注册地', icon: 'none' });
         return;
       }
+      // 手机号必填 + 中国大陆手机号格式校验
+      if (!/^1[3-9]\d{9}$/.test(phone.trim())) {
+        this.setData({ phoneError: true });
+        wx.showToast({ title: '请输入正确的手机号', icon: 'none' });
+        return;
+      }
+      // 未退休时社保类型必填
+      if (retirement !== 'yes' && !socialInsurance) {
+        this.setData({ socialError: true });
+        wx.showToast({ title: '请选择社保类型', icon: 'none' });
+        return;
+      }
+      // 必须先同意用户服务协议和隐私政策（手机号收集授权）
+      if (!this.data.agreed) {
+        wx.showToast({ title: '请先阅读并同意用户协议和隐私政策', icon: 'none' });
+        return;
+      }
 
-      const result: EvaluateResult | null = evaluateCertificate({ certId, region, retirement, partTime });
+      const result: EvaluateResult | null = evaluateCertificate({
+        certId, region, retirement, partTime, socialInsurance,
+      });
       if (!result) return;
 
+      const cleanPhone = phone.trim();
+
+      // 1. 本地缓存：手机号 + 评估结果（手机号下次进入自动带出）
+      wx.setStorageSync(PHONE_STORAGE_KEY, cleanPhone);
       wx.setStorageSync('cert_result', JSON.stringify(result));
+
+      // 2. 云端保存：表单数据 + 手机号（云函数按 openid 隔离，未开通时静默降级）
+      const cert = certificates.find(c => c.id === certId);
+      const regionItem = regions.find(r => r.value === region);
+      wx.showLoading({ title: '保存中', mask: true });
+      await saveEvaluation({
+        phone: cleanPhone,
+        certId,
+        certName: cert ? cert.name : certId,
+        region,
+        regionLabel: regionItem ? regionItem.label : regionQuery,
+        retirement,
+        partTime,
+        socialInsurance,
+        result,
+      });
+      wx.hideLoading();
+
       wx.navigateTo({ url: '/pages/result/result' });
     },
 

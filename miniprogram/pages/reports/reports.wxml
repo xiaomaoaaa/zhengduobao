@@ -1,0 +1,72 @@
+<!--pages/reports/reports.wxml-->
+<navigation-bar title="评估报告列表" back="{{true}}" color="black" background="#FFFFFF"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page">
+    <!-- 筛选区 -->
+    <view class="filters">
+      <picker mode="selector" range="{{certOptions}}" range-key="label" value="{{certIndex}}" bindchange="onCertChange">
+        <view class="filter-item">
+          <text>{{certOptions[certIndex].label}}</text>
+          <text class="arrow">▾</text>
+        </view>
+      </picker>
+      <picker mode="selector" range="{{retirementFilters}}" range-key="label" value="{{retirementIndex}}" bindchange="onRetirementChange">
+        <view class="filter-item">
+          <text>{{retirementFilters[retirementIndex].label}}</text>
+          <text class="arrow">▾</text>
+        </view>
+      </picker>
+      <picker mode="selector" range="{{socialFilters}}" range-key="label" value="{{socialIndex}}" bindchange="onSocialChange">
+        <view class="filter-item">
+          <text>{{socialFilters[socialIndex].label}}</text>
+          <text class="arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="total-hint">共 {{total}} 条记录</view>
+
+    <!-- 报告列表 -->
+    <view class="report-card" wx:for="{{list}}" wx:key="_id">
+      <view class="card-head">
+        <text class="cert-name">{{item.certName || '-'}}</text>
+        <text class="phone">{{item.phone || '-'}}</text>
+      </view>
+      <view class="card-meta">
+        <text class="meta-label">是否退休</text>
+        <text class="meta-value">{{item.retirementLabel || '-'}}</text>
+      </view>
+      <view class="card-meta">
+        <text class="meta-label">社保类型</text>
+        <text class="meta-value">{{item.socialInsuranceLabel || '-'}}</text>
+      </view>
+      <view class="card-actions">
+        <button class="contact-btn" data-id="{{item._id}}" bindtap="onContactTap">联系客服</button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{loaded && list.length === 0}}">
+      <text>暂无评估报告</text>
+      <view class="empty-btn" bindtap="goEvaluate">去评估</view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}" bindtap="loadMore">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:else>加载更多</text>
+    </view>
+    <view class="no-more" wx:if="{{loaded && !hasMore && list.length > 0}}">没有更多了</view>
+  </view>
+</scroll-view>
+
+<!-- 联系客服弹窗 -->
+<view class="modal-mask" wx:if="{{contactVisible}}" bindtap="closeContact">
+  <view class="modal" catchtap="stopPropagation">
+    <view class="modal-title">联系客服</view>
+    <view class="modal-notice">请先征得药师同意，才可以获取联系方式！</view>
+    <image class="qr-image" src="{{qrPath}}" mode="widthFix" show-menu-by-longpress></image>
+    <view class="modal-tip">长按二维码识别，添加药师微信</view>
+    <view class="modal-close" bindtap="closeContact">关闭</view>
+  </view>
+</view>

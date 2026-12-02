@@ -58,32 +58,88 @@ page {
 .content {
   padding: 40rpx 32rpx;
 
-  .section-title {
-    display: block;
-    font-size: 32rpx;
-    font-weight: 600;
-  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-  .cert-card {
-    margin-top: 24rpx;
-    padding: 28rpx 32rpx;
-    border: 2rpx solid #e5e8eb;
-    border-radius: 20rpx;
-    background: #ffffff;
-
-    .cert-name {
-      display: block;
-      font-size: 30rpx;
+    .section-title {
+      font-size: 32rpx;
       font-weight: 600;
     }
 
-    .cert-desc {
-      display: block;
-      margin-top: 10rpx;
-      color: #646a73;
-      font-size: 24rpx;
-      line-height: 1.6;
+    .more {
+      color: #0d9488;
+      font-size: 26rpx;
     }
+  }
+
+  .report-card {
+    margin-top: 24rpx;
+    padding: 24rpx 28rpx;
+    border: 2rpx solid #e5e8eb;
+    border-radius: 16rpx;
+    background: #ffffff;
+
+    .report-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .cert-name {
+        flex: 1;
+        overflow: hidden;
+        font-size: 28rpx;
+        font-weight: 600;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .phone {
+        flex-shrink: 0;
+        margin-left: 16rpx;
+        color: #0d9488;
+        font-size: 26rpx;
+      }
+    }
+
+    .report-meta {
+      margin-top: 14rpx;
+      color: #8a9099;
+      font-size: 24rpx;
+
+      .divider {
+        margin: 0 12rpx;
+      }
+    }
+
+    .report-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20rpx;
+
+      .contact-btn {
+        margin: 0;
+        padding: 10rpx 28rpx;
+        border: 2rpx solid #0d9488;
+        border-radius: 999rpx;
+        background: #ffffff;
+        color: #0d9488;
+        font-size: 24rpx;
+        line-height: 1.5;
+
+        &::after {
+          border: none;
+        }
+      }
+    }
+  }
+
+  .empty-hint {
+    margin-top: 32rpx;
+    color: #8a9099;
+    font-size: 26rpx;
+    text-align: center;
   }
 
   .compliance {
@@ -94,6 +150,61 @@ page {
     color: #991b1b;
     font-size: 22rpx;
     line-height: 1.7;
+  }
+}
+
+// 联系客服弹窗
+.modal-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+
+  .modal {
+    width: 600rpx;
+    padding: 40rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    text-align: center;
+
+    .modal-title {
+      font-size: 34rpx;
+      font-weight: 600;
+    }
+
+    .modal-notice {
+      margin-top: 16rpx;
+      color: #b45309;
+      font-size: 26rpx;
+      line-height: 1.6;
+    }
+
+    .qr-image {
+      width: 100%;
+      margin-top: 24rpx;
+      border-radius: 12rpx;
+    }
+
+    .modal-tip {
+      margin-top: 16rpx;
+      color: #8a9099;
+      font-size: 24rpx;
+    }
+
+    .modal-close {
+      margin-top: 32rpx;
+      padding: 18rpx;
+      border-radius: 12rpx;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 28rpx;
+    }
   }
 }
 
